@@ -9,10 +9,12 @@ function display({message, data}) {
     return [message, ...Object.entries(data).map(([k,v])=>k+'='+v)].join('\n');
 }
 
-for (const name of ['user','upload','manage','share','download']) {
-    const section = document.createElement('section');
-    section.innerHTML = await (await fetch(name+'.html')).text();
-    document.querySelector('main').append(section);
+async function bind(name) {
+    const section = name==='user' ? document.querySelector('#account') : document.createElement('section');
+    if (name!=='user') {
+        section.innerHTML = await (await fetch(name+'.html')).text();
+        document.querySelector('main').append(section);
+    }
     const form = section.querySelector('form'), out = section.querySelector('pre');
     form.onsubmit = async e => {
         e.preventDefault();
@@ -44,4 +46,11 @@ for (const name of ['user','upload','manage','share','download']) {
         } catch (err) { out.textContent='请求失败，请检查服务。'+err.message; }
     };
 }
-await refresh();
+async function start() {
+    await bind('user');
+    await refresh();
+    for (const name of ['upload','manage','share','download']) await bind(name);
+}
+start().catch(() => {
+    document.querySelector('#status').textContent='加载失败，请检查 Main 是否正在运行';
+});

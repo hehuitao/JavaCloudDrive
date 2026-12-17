@@ -12,6 +12,9 @@ public class Main {
         connector.setProperty("address", "127.0.0.1");
         connector.setThrowOnFailure(true);
         var app = server.addContext("", Path.of("client").toAbsolutePath().toString());
+        app.addMimeMapping("js", "text/javascript");
+        app.addMimeMapping("html", "text/html;charset=UTF-8");
+        app.addMimeMapping("css", "text/css");
         Drive[] handlers = {new User(), new Upload(), new Manage(), new ShareApi(), new Download()};
         String[] routes = {"user","upload","manage","share","download"};
         for (int i=0; i<routes.length; i++) {

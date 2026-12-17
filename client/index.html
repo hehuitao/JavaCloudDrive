@@ -13,6 +13,16 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px;color:#065e65}
 </style>
 <h1>JavaCloudDrive <span id="status"></span></h1>
 <p>首次使用请先注册，再登录。账号保存在 MySQL。联调文件限 5 MiB，文件和分享重启后清空。</p>
-<main></main>
-<script type="module" src="app.js"></script>
+<main>
+<section id="account">
+<form method="post" action="/api/user"><b>账号</b>
+<input name="username" aria-label="账号" placeholder="账号（2～32 位）" autocomplete="username" required minlength="2" maxlength="32">
+<input type="password" name="password" aria-label="密码" placeholder="密码（至少 8 位）" autocomplete="current-password" required minlength="8" maxlength="128">
+<button name="action" value="register">注册</button>
+<button name="action" value="login">登录</button>
+<button name="action" value="logout" formnovalidate>退出</button>
+</form><pre role="status"></pre>
+</section>
+</main>
+<script defer src="app.js?v=2"></script>
 </html>
